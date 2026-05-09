@@ -1,0 +1,35 @@
+{{#if product.options}}
+    {{#each product.options}}
+        {{#if type '===' 'Swatch'}}
+            {{#each values}}
+                <button
+                    type="button"
+                    class="card-swatch{{#if selected}} is-active{{/if}}"
+                    data-option-id="{{../id}}"
+                    data-option-value-id="{{id}}"
+                    aria-label="{{label}}"
+                    title="{{label}}"
+                >
+                    <span class="card-swatch__display">
+                        {{#if image}}
+                            <span class="card-swatch__value card-swatch__value--pattern" style="background-image: url('{{getImage image "swatch_option_size"}}');"></span>
+                        {{else}}
+                            {{#if data.[2]}}
+                                <span class="card-swatch__value" style="background-color: #{{data.[0]}}"></span>
+                                <span class="card-swatch__value" style="background-color: #{{data.[1]}}"></span>
+                                <span class="card-swatch__value" style="background-color: #{{data.[2]}}"></span>
+                            {{else}}
+                                {{#if data.[1]}}
+                                    <span class="card-swatch__value" style="background-color: #{{data.[0]}}"></span>
+                                    <span class="card-swatch__value" style="background-color: #{{data.[1]}}"></span>
+                                {{else}}
+                                    <span class="card-swatch__value" style="background-color: #{{data.[0]}}"></span>
+                                {{/if}}
+                            {{/if}}
+                        {{/if}}
+                    </span>
+                </button>
+            {{/each}}
+        {{/if}}
+    {{/each}}
+{{/if}}

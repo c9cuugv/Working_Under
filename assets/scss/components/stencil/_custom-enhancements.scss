@@ -1,0 +1,510 @@
+// =============================================================================
+// CUSTOM UI ENHANCEMENTS
+// =============================================================================
+//
+// Premium styling overrides for the WORKING_UNDER store.
+// Adds hover animations, glassmorphism, product card effects, and refined
+// swatch styling that config.json cannot control.
+//
+// Color palette:
+//   - Charcoal:    #2d2d2d (primary dark)
+//   - Gold:        #c9a96e (accent)
+//   - Gold Dark:   #b8943f (accent hover)
+//   - Off-white:   #fafafa (background)
+//   - Warm gray:   #6b7280 (secondary text)
+//
+// -----------------------------------------------------------------------------
+
+// Variables
+$gold-accent: #c9a96e;
+$gold-hover: #d4b97e;
+$gold-dark: #b8943f;
+$charcoal: #2d2d2d;
+$warm-gray: #6b7280;
+$off-white: #fafafa;
+
+
+// ---- GLOBAL TRANSITIONS ----
+// Apply smooth transitions to all interactive elements
+
+a,
+button,
+.button,
+input,
+select,
+textarea {
+    transition: all 0.2s ease;
+}
+
+
+// ---- TYPOGRAPHY REFINEMENTS ----
+// Tighter letter-spacing on headings, uppercase labels
+
+.page-heading,
+.section-title {
+    letter-spacing: -0.01em;
+    font-weight: 700;
+}
+
+.productView-title {
+    letter-spacing: -0.02em;
+    font-weight: 700;
+    font-size: 2rem;
+}
+
+// Section headings with subtle gold accent underline
+.page-content .section-title,
+.productCarousel-title {
+    position: relative;
+    padding-bottom: 0.75rem;
+    margin-bottom: 2rem;
+
+    &::after {
+        content: "";
+        position: absolute;
+        bottom: 0;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 60px;
+        height: 3px;
+        background: $gold-accent;
+        border-radius: 2px;
+    }
+}
+
+
+// ---- HEADER / NAVIGATION ----
+// Sticky header with subtle backdrop blur
+
+.header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    background-color: rgba(255, 255, 255, 0.92);
+    border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+    transition: box-shadow 0.3s ease;
+
+    &.is-scrolled {
+        box-shadow: 0 2px 20px rgba(0, 0, 0, 0.06);
+    }
+}
+
+// Nav links: uppercase, tracked, smooth hover
+.navPages-action {
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    font-size: 0.8rem;
+    font-weight: 600;
+    transition: color 0.2s ease;
+    position: relative;
+
+    &::after {
+        content: "";
+        position: absolute;
+        bottom: -2px;
+        left: 50%;
+        width: 0;
+        height: 2px;
+        background: $gold-accent;
+        transition: all 0.3s ease;
+        transform: translateX(-50%);
+    }
+
+    &:hover::after,
+    &.is-active::after {
+        width: 80%;
+    }
+}
+
+// Store name / logo
+.header-logo-text {
+    letter-spacing: 0.08em;
+    font-weight: 700;
+}
+
+
+// ---- PRODUCT CARDS ----
+// Hover zoom on images, lift shadow, smooth transitions
+
+.card {
+    border-radius: 8px;
+    overflow: hidden;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    background: #ffffff;
+    border: 1px solid rgba(0, 0, 0, 0.04);
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+
+    &:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 12px 30px rgba(0, 0, 0, 0.08);
+    }
+}
+
+// Image zoom on hover
+.card-figure {
+    overflow: hidden;
+    border-radius: 8px 8px 0 0;
+
+    .card-image {
+        transition: transform 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    }
+}
+
+.card:hover .card-figure .card-image {
+    transform: scale(1.05);
+}
+
+// Card title styling
+.card-title a {
+    font-weight: 600;
+    transition: color 0.2s ease;
+}
+
+// Quick-view / figcaption overlay
+.card-figcaption {
+    transition: opacity 0.3s ease;
+}
+
+.card-figcaption-button {
+    border-radius: 6px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    font-size: 0.75rem;
+    transition: all 0.2s ease;
+
+    &:hover {
+        transform: translateY(-1px);
+        box-shadow: 0 4px 12px rgba($gold-accent, 0.3);
+    }
+}
+
+// Card body spacing
+.card-body {
+    padding: 1rem 0.75rem;
+}
+
+
+// ---- PRODUCT SWATCHES ----
+// Ring selection indicator with smooth transitions
+
+.card-swatch {
+    width: 28px;
+    height: 28px;
+    border: 2px solid transparent;
+    border-radius: 50%;
+    padding: 2px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    background: transparent;
+
+    &:hover {
+        border-color: rgba($gold-accent, 0.5);
+        transform: scale(1.1);
+    }
+
+    &.is-active {
+        border-color: $gold-accent;
+        box-shadow: 0 0 0 1px $gold-accent;
+    }
+}
+
+.card-swatch__display {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    border-radius: 50%;
+    overflow: hidden;
+}
+
+.card-swatch__value {
+    flex: 1;
+    min-height: 100%;
+    border-radius: 50%;
+}
+
+// Product page swatches (larger)
+.form-option-swatch {
+    transition: all 0.2s ease;
+
+    &:hover {
+        transform: scale(1.08);
+    }
+}
+
+
+// ---- BUTTONS ----
+// Refined button styling with subtle hover effects
+
+.button--primary {
+    border-radius: 6px;
+    font-weight: 600;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    transition: all 0.2s ease;
+    border: none;
+
+    &:hover {
+        transform: translateY(-1px);
+        box-shadow: 0 4px 14px rgba($gold-accent, 0.35);
+    }
+
+    &:active {
+        transform: translateY(0);
+        box-shadow: 0 2px 8px rgba($gold-accent, 0.25);
+    }
+}
+
+.button {
+    border-radius: 6px;
+    transition: all 0.2s ease;
+}
+
+// Add to cart button on product page
+#form-action-addToCart {
+    font-size: 1rem;
+    padding: 0.85rem 2.5rem;
+    border-radius: 8px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+}
+
+
+// ---- PRODUCT VIEW PAGE ----
+// Refined product page layout
+
+.productView-images {
+    .productView-image {
+        border-radius: 12px;
+        overflow: hidden;
+    }
+}
+
+.productView-thumbnail {
+    border-radius: 8px;
+    overflow: hidden;
+    border: 2px solid transparent;
+    transition: border-color 0.2s ease;
+
+    &:hover,
+    &.is-active {
+        border-color: $gold-accent;
+    }
+}
+
+.productView-price {
+    .price-section--withoutTax {
+        font-size: 1.5rem;
+        font-weight: 700;
+        color: $gold-dark;
+    }
+}
+
+// Product tabs
+.tabs-title {
+    transition: color 0.2s ease;
+
+    &.is-active {
+        border-bottom-color: $gold-accent;
+    }
+}
+
+
+// ---- HERO CAROUSEL ----
+// Refined carousel with rounded elements
+
+.heroCarousel-slide {
+    .heroCarousel-image-wrapper {
+        border-radius: 0;
+    }
+}
+
+.heroCarousel-content {
+    .heroCarousel-title {
+        font-weight: 700;
+        letter-spacing: -0.01em;
+    }
+
+    .heroCarousel-action {
+        border-radius: 8px;
+        padding: 0.75rem 2rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        background-color: $gold-accent;
+        color: $charcoal;
+        border: none;
+        transition: all 0.2s ease;
+
+        &:hover {
+            background-color: $gold-hover;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba($gold-accent, 0.3);
+        }
+    }
+}
+
+// Carousel dots
+.slick-dots button {
+    transition: all 0.2s ease;
+}
+
+.heroCarousel-arrows .slick-arrow {
+    border-radius: 50%;
+    transition: all 0.2s ease;
+
+    &:hover {
+        background-color: $gold-accent;
+        border-color: $gold-accent;
+    }
+}
+
+
+// ---- FOOTER ----
+// Dark footer with warm styling
+
+.footer {
+    .footer-info-heading {
+        color: $gold-accent;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        font-size: 0.8rem;
+        font-weight: 700;
+    }
+
+    .footer-info-list a {
+        color: rgba(255, 255, 255, 0.7);
+        transition: color 0.2s ease;
+
+        &:hover {
+            color: $gold-accent;
+        }
+    }
+
+    .footer-copyright {
+        color: rgba(255, 255, 255, 0.5);
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+        padding-top: 1.5rem;
+    }
+}
+
+// Newsletter input in footer
+.form-input--newsletter {
+    border-radius: 6px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    background: rgba(255, 255, 255, 0.08);
+    color: #ffffff;
+    transition: all 0.2s ease;
+
+    &:focus {
+        border-color: $gold-accent;
+        background: rgba(255, 255, 255, 0.12);
+        box-shadow: 0 0 0 2px rgba($gold-accent, 0.2);
+    }
+
+    &::placeholder {
+        color: rgba(255, 255, 255, 0.4);
+    }
+}
+
+
+// ---- BREADCRUMBS ----
+// Cleaner breadcrumb styling
+
+.breadcrumb {
+    font-size: 0.8rem;
+    letter-spacing: 0.02em;
+    color: $warm-gray;
+}
+
+
+// ---- FORM INPUTS ----
+// Refined inputs with gold focus state
+
+.form-input,
+.form-select {
+    border-radius: 6px;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+
+    &:focus {
+        border-color: $gold-accent;
+        box-shadow: 0 0 0 3px rgba($gold-accent, 0.15);
+    }
+}
+
+
+// ---- PRICE STYLING ----
+// Make prices more prominent
+
+.price--withoutTax,
+.price--withTax {
+    font-weight: 600;
+    color: $charcoal;
+}
+
+.price--rrp,
+.price--non-sale {
+    text-decoration: line-through;
+    color: $warm-gray;
+}
+
+.price--saving {
+    color: #10b981;
+    font-weight: 600;
+}
+
+
+// ---- PAGINATION ----
+// Gold active state for pagination
+
+.pagination-item--current {
+    .pagination-link {
+        background-color: $gold-accent;
+        border-color: $gold-accent;
+        color: $charcoal;
+    }
+}
+
+
+// ---- LOADING / PROGRESS ----
+// Gold accent for loading indicators
+
+.loadingOverlay {
+    .spinner {
+        border-color: rgba($gold-accent, 0.2);
+        border-top-color: $gold-accent;
+    }
+}
+
+
+// ---- FACETED SEARCH ----
+// Refined sidebar filters
+
+.facetedSearch-navList {
+    .navList-action {
+        transition: color 0.2s ease;
+
+        &:hover {
+            color: $gold-accent;
+        }
+    }
+}
+
+
+// ---- RESPONSIVE REFINEMENTS ----
+
+@media (max-width: 800px) {
+    .card {
+        border-radius: 6px;
+    }
+
+    .productView-title {
+        font-size: 1.5rem;
+    }
+
+    #form-action-addToCart {
+        padding: 0.75rem 1.5rem;
+    }
+}
